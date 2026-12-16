@@ -20,27 +20,18 @@ const disciplines = [
 
 <template>
 	<UContainer class="space-y-14 pb-16 sm:space-y-20">
-		<section class="grid items-stretch gap-9 pt-6 sm:pt-10 md:grid-cols-2 md:gap-6">
-			<div class="flex flex-col items-start justify-between gap-8 py-3 sm:py-5">
-				<div class="caption index-mark">Open source studio <span class="text-muted">/</span> Est. 2022</div>
-				<h1 class="font-display text-[clamp(3.75rem,19vw,8.5rem)] md:text-[min(9.5vw,8rem)] leading-[0.88] font-normal tracking-[-0.03em] text-highlighted -ms-[0.04em]">
-					CTRL Neo<br>Studios<span class="inline-block size-[0.135em] ms-[0.06em] bg-(--print)"/>
+		<section class="grid min-h-[calc(100svh-var(--ui-header-height))] grid-rows-[1fr_auto] pt-4 pb-8 sm:pt-6 sm:pb-10">
+			<MoirePlate/>
+			<div class="grid gap-6 pt-8 sm:pt-10 lg:grid-cols-[1fr_auto] lg:items-end">
+				<h1 class="font-display text-[clamp(2.75rem,6.2vw,5.75rem)] leading-[0.98] font-normal tracking-[-0.03em] text-highlighted">
+					<span class="rise"><span>Computer science,</span></span>
+					<span class="rise" style="--i: 1"><span><em class="text-primary">built in the open.</em></span></span>
 				</h1>
-				<p class="max-w-[24em] text-lg sm:text-xl tracking-tight text-pretty">
-					We’re a student-run studio building open-source tools, libraries, apps and games.
-				</p>
-				<div class="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-7">
-					<UButton label="Explore projects" to="/projects" color="neutral" trailing-icon="i-lucide-arrow-right" class="cut-button px-4 py-3.5 gap-2 lg:px-5 lg:gap-6 focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-primary"/>
-					<UButton label="Meet the team" to="/articles/about-us" color="neutral" variant="link" trailing-icon="i-lucide-arrow-up-right" class="px-0 py-3"/>
+				<div class="grid max-w-[21rem] justify-items-start gap-5">
+					<p class="fade text-pretty" style="--i: 2">CTRL Neo is a small, student-run studio building tools, libraries, apps and games.</p>
+					<InkButton label="Meet the studio" to="/articles/about-us" class="fade" style="--i: 3"/>
 				</div>
 			</div>
-			<figure class="notched relative grid place-items-center bg-(--print) text-black">
-				<img src="/prism.svg" width="560" height="480" alt="Exploded isometric diagram of the three layers of a prism" class="w-full">
-				<figcaption class="absolute inset-4 sm:inset-6 flex flex-col justify-between caption">
-					<span class="flex justify-between"><span>Fig. 01</span><UIcon name="i-lucide-plus" class="size-4"/></span>
-					<span class="flex justify-between items-center"><span class="h-3 w-12 bg-[repeating-linear-gradient(115deg,currentColor_0_2px,transparent_2px_5px)]"/>Prism</span>
-				</figcaption>
-			</figure>
 		</section>
 
 		<section>
@@ -89,3 +80,14 @@ const disciplines = [
 		</section>
 	</UContainer>
 </template>
+
+<style scoped>
+.rise { display: block; overflow: hidden; padding: 0 0.12em 0.1em 0; margin-bottom: -0.1em; }
+.rise > span { display: block; animation: rise 1.1s var(--ease-settle) calc(0.15s + var(--i, 0) * 0.09s) both; }
+.fade { animation: fade 1s var(--ease-settle) calc(0.4s + var(--i, 0) * 0.09s) both; }
+@keyframes rise { from { translate: 0 112%; } }
+@keyframes fade { from { opacity: 0; translate: 0 1rem; } }
+@media (prefers-reduced-motion: reduce) {
+	.rise > span, .fade { animation: none; }
+}
+</style>

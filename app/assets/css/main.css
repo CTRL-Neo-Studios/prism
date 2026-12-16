@@ -6,12 +6,14 @@
 	--font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
 	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
 	--font-display: 'Instrument Serif', Georgia, serif;
-	--ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
-	--ease-overshoot: cubic-bezier(0.3, 1.6, 0.4, 1);
 }
 
-/* Alizarin ink: use the midtone for artwork, the contrast shades for type. */
+/* static so scoped component styles can use these through var() */
 @theme static {
+	--ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-overshoot: cubic-bezier(0.3, 1.6, 0.4, 1);
+
+	/* Alizarin ink: use the midtone for artwork, the contrast shades for type. */
 	--color-crimson-50: #fff2f2;
 	--color-crimson-100: #ffe2e3;
 	--color-crimson-200: #ffc9cc;
@@ -56,7 +58,7 @@
 	--ui-text-muted: var(--ui-color-neutral-600);
 	--ui-text-highlighted: var(--ui-color-neutral-950);
 	--ui-text-inverted: var(--ui-color-neutral-50);
-	--ui-primary: var(--ui-color-primary-600);
+	--ui-primary: var(--ui-color-primary-700);
 }
 
 .dark {
