@@ -3,67 +3,104 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-	--font-sans: 'Inter', sans-serif;
-	--font-mono: 'Space Grotesk', 'JetBrains Mono', monospace;
-	--font-display: 'Space Grotesk', 'Inter', sans-serif;
-	--font-weight-semibold: 700;
-	--font-weight-bold: 800;
+	--font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
+	--font-display: var(--font-sans);
 }
 
-/* Sampled from the V2 cube: bright face #ff2a2a → shadow #4a0505 */
+/* Alizarin ink: use the midtone for artwork, the contrast shades for type. */
 @theme static {
-	--color-crimson-50: #fff1f1;
-	--color-crimson-100: #ffe0e0;
-	--color-crimson-200: #ffc6c6;
-	--color-crimson-300: #ff9e9e;
-	--color-crimson-400: #ff6666;
-	--color-crimson-500: #fd3535;
-	--color-crimson-600: #eb1717;
-	--color-crimson-700: #c60f0f;
-	--color-crimson-800: #a31111;
-	--color-crimson-900: #871515;
-	--color-crimson-950: #4a0505;
+	--color-crimson-50: #fff2f2;
+	--color-crimson-100: #ffe2e3;
+	--color-crimson-200: #ffc9cc;
+	--color-crimson-300: #ffa1a8;
+	--color-crimson-400: #f8747e;
+	--color-crimson-500: #e54d59;
+	--color-crimson-600: #c33042;
+	--color-crimson-700: #a52536;
+	--color-crimson-800: #882331;
+	--color-crimson-900: #73222e;
+	--color-crimson-950: #400d16;
 }
 
 :root {
 	--ui-radius: 0rem;
-	--ui-header-height: 4rem;
+	--ui-header-height: 4.5rem;
+	--paper: #f7f5ef;
+	--ink: #1e1e1c;
+	--print: var(--color-crimson-500);
 }
 
 :root, .light {
-	--ui-bg: var(--ui-color-neutral-50);
-	--ui-bg-muted: var(--ui-color-neutral-100);
-	--ui-text-inverted: var(--ui-color-neutral-50);
+	--ui-bg: var(--paper);
+	--ui-bg-muted: #eeece5;
+	--ui-bg-elevated: #e7e5dd;
+	--ui-bg-inverted: var(--ink);
+	--ui-text-highlighted: var(--ink);
+	--ui-text: #353431;
+	--ui-text-muted: #64625d;
+	--ui-text-inverted: var(--paper);
+	--ui-border: #cccac2;
 	--ui-primary: var(--ui-color-primary-600);
 }
 
 .dark {
-	--ui-bg: #050505;
-	--ui-bg-muted: var(--ui-color-neutral-900);
-	--ui-text-highlighted: var(--ui-color-neutral-50);
-	--ui-bg-inverted: var(--ui-color-neutral-50);
-	--ui-border-inverted: var(--ui-color-neutral-50);
-	--ui-primary: var(--ui-color-primary-500);
-	--ui-bg-elevated: var(--ui-color-neutral-900);
-	--ui-bg-accented: var(--ui-color-neutral-800);
-	--ui-text-inverted: var(--ui-color-neutral-900);
+	--ui-bg: var(--ink);
+	--ui-bg-muted: #292927;
+	--ui-bg-elevated: #333330;
+	--ui-bg-accented: #40403c;
+	--ui-bg-inverted: var(--paper);
+	--ui-text-highlighted: var(--paper);
+	--ui-text: #dddcd6;
+	--ui-text-muted: #b5b3ac;
+	--ui-text-inverted: var(--ink);
+	--ui-border: #454540;
+	--ui-border-inverted: var(--paper);
+	--ui-primary: var(--ui-color-primary-400);
 }
 
-/* Faint grid texture; on a pseudo-element so the mask doesn't fade content */
-.bg-grid {
-	position: relative;
-	isolation: isolate;
-}
+@layer components {
+	.caption {
+		font: 500 0.72rem/1.5 var(--font-mono);
+		letter-spacing: 0.045em;
+		text-transform: uppercase;
+	}
 
-.bg-grid::before {
-	content: '';
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	pointer-events: none;
-	background-image:
-		linear-gradient(to right, var(--ui-border) 1px, transparent 1px),
-		linear-gradient(to bottom, var(--ui-border) 1px, transparent 1px);
-	background-size: 32px 32px;
-	mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 100%);
+	.notched {
+		--cut: 12px;
+		clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
+	}
+
+	.print-rule {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.print-rule::after {
+		content: '';
+		flex: 1;
+		height: 10px;
+		background: radial-gradient(circle, currentColor 0.8px, transparent 1px) 0 0 / 6px 5px;
+		opacity: 0.45;
+	}
+
+	.section-title {
+		@apply text-highlighted text-3xl sm:text-4xl font-medium tracking-[-0.055em];
+	}
+
+	.index-mark {
+		@apply flex items-center gap-2.5;
+	}
+
+	.cut-button {
+		clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+	}
+
+	.index-mark::before {
+		content: '';
+		width: 0.65rem;
+		aspect-ratio: 1;
+		background: var(--print);
+	}
 }

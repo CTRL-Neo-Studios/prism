@@ -23,13 +23,13 @@ const filtered = computed(() =>
 <template>
 	<div>
 		<PageBanner
-			headline="// projects"
+			headline="Projects"
 			title="Things we've built"
 			description="Open-source libraries, editors and apps, from early concepts to shipped releases."
 			:art="artworks[1]!.src"
 		/>
 		<UContainer class="py-12">
-			<UTabs v-model="filter" :items="tabs" :content="false" variant="link" color="neutral" class="mb-8"/>
+			<UTabs v-model="filter" :items="tabs" :content="false" variant="link" class="mb-8 overflow-x-auto" :ui="{ list: 'min-w-max', trigger: 'px-2 sm:px-4' }"/>
 			<ProjectGrid :projects="filtered"/>
 		</UContainer>
 	</div>

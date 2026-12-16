@@ -20,7 +20,7 @@ useSeoMeta({title, ogTitle: title, description, ogDescription: description, ogIm
 <template>
 	<div v-if="page">
 		<PageBanner
-			:headline="`// ${formatDate(page.date)}`"
+			:headline="formatDate(page.date)"
 			:title="page.title"
 			:description="page.description"
 			:art="fallbackArt(page.path)"
@@ -31,7 +31,6 @@ useSeoMeta({title, ogTitle: title, description, ogDescription: description, ogIm
 				:avatar="{ src: `https://github.com/${page.author}.png`, alt: page.author }"
 				:to="`https://github.com/${page.author}`"
 				target="_blank"
-				:ui="{ name: 'text-white', description: 'text-white/60' }"
 			/>
 		</PageBanner>
 

@@ -3,9 +3,9 @@
 		<UColorModeImage
 			light="/v2-ctrl-neo-light-nobg.png"
 			dark="/v2-ctrl-neo-dark-nobg.png"
-			alt="CTRL Neo"
-			class="size-8 -my-1"
+			alt=""
+			class="size-10 -ms-1.5"
 		/>
-		<span class="font-display text-lg font-medium tracking-tight text-highlighted">ctrl neo</span>
+		<span class="-ms-1 text-xl font-semibold tracking-[-0.055em] text-highlighted">CTRL Neo</span>
 	</span>
 </template>

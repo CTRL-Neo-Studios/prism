@@ -8,7 +8,7 @@ const switchTheme = () => {
 }
 
 const startViewTransition = (event: MouseEvent) => {
-	if (!document.startViewTransition) {
+	if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 		switchTheme()
 		return
 	}
@@ -47,7 +47,7 @@ const startViewTransition = (event: MouseEvent) => {
 	<ClientOnly>
 		<UButton
 			:aria-label="`Switch to ${nextTheme} mode`"
-			:icon="`i-lucide-${nextTheme === 'dark' ? 'sun' : 'moon'}`"
+			:icon="nextTheme === 'dark' ? 'i-lucide-moon' : 'i-lucide-sun'"
 			color="neutral"
 			variant="ghost"
 			size="sm"
@@ -55,7 +55,7 @@ const startViewTransition = (event: MouseEvent) => {
 			@click="startViewTransition"
 		/>
 		<template #fallback>
-			<div class="size-4" />
+			<div class="size-7" />
 		</template>
 	</ClientOnly>
 </template>

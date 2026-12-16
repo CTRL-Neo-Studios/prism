@@ -13,23 +13,27 @@ const links = computed<NavigationMenuItem[]>(() => [
 
 <template>
 	<div>
-		<UHeader :ui="{ root: 'bg-default/70 backdrop-blur-md' }">
+		<UHeader class="bg-default">
 			<template #title>
 				<AppLogo/>
 			</template>
 
-			<UNavigationMenu :items="links" variant="link" color="neutral" :ui="{ linkLeadingIcon: 'hidden' }"/>
+			<UNavigationMenu :items="links" variant="link" :ui="{ linkLeadingIcon: 'hidden', link: 'px-4' }"/>
 
 			<template #right>
 				<ColorModeButton/>
 				<UButton
-					icon="i-simple-icons-github"
 					:to="GITHUB_ORG"
 					target="_blank"
 					color="neutral"
-					variant="ghost"
+					variant="link"
+					trailing-icon="i-lucide-arrow-up-right"
+					class="pe-0 sm:ms-2 sm:border-s sm:border-default sm:ps-5"
 					aria-label="GitHub"
-				/>
+				>
+					<span class="hidden sm:inline">GitHub</span>
+					<UIcon name="i-simple-icons-github" class="size-4 sm:hidden"/>
+				</UButton>
 			</template>
 
 			<template #body>
@@ -45,8 +49,8 @@ const links = computed<NavigationMenuItem[]>(() => [
 
 		<UFooter>
 			<template #left>
-				<p class="text-muted text-sm">
-					© {{ new Date().getFullYear() }} CTRL Neo Studios. Built with Nuxt & Nuxt UI.
+				<p class="caption text-muted">
+					© {{ new Date().getFullYear() }} CTRL Neo Studios
 				</p>
 			</template>
 

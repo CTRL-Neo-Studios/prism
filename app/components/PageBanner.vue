@@ -3,16 +3,17 @@ defineProps<{ headline?: string, title: string, description?: string, art: strin
 </script>
 
 <template>
-	<section class="relative isolate overflow-hidden border-b border-default bg-black text-white">
-		<img :src="art" alt="" class="absolute inset-0 -z-10 size-full object-cover opacity-60">
-		<div class="absolute inset-0 -z-10 bg-linear-to-r from-black via-black/70 to-black/10"/>
-		<UContainer class="py-20 sm:py-28">
-			<p v-if="headline" class="font-mono text-sm text-primary mb-3">{{ headline }}</p>
-			<h1 class="font-display text-4xl sm:text-6xl font-medium tracking-tighter">{{ title }}</h1>
-			<p v-if="description" class="mt-4 max-w-xl text-lg text-white/70 text-balance">{{ description }}</p>
-			<div v-if="$slots.default" class="mt-6">
-				<slot/>
+	<UContainer>
+		<section class="grid md:grid-cols-[2fr_1fr] gap-8 border-b border-default py-8 sm:py-12">
+			<div class="min-w-0 self-center py-4">
+				<p v-if="headline" class="caption index-mark text-muted wrap-anywhere mb-6">{{ headline }}</p>
+				<h1 class="text-highlighted text-5xl sm:text-7xl font-medium leading-[1.02] tracking-[-0.065em] text-balance wrap-anywhere">{{ title }}</h1>
+				<p v-if="description" class="mt-5 max-w-xl text-lg text-pretty">{{ description }}</p>
+				<div v-if="$slots.default" class="mt-6"><slot/></div>
 			</div>
-		</UContainer>
-	</section>
+			<div class="notched relative hidden md:block bg-(--print)">
+				<img :src="art" alt="" class="absolute size-full object-cover grayscale brightness-[4] invert mix-blend-multiply">
+			</div>
+		</section>
+	</UContainer>
 </template>

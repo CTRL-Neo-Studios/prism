@@ -27,14 +27,14 @@ const links = [
 <template>
 	<div v-if="page">
 		<PageBanner
-			:headline="`// ${repo?.repoUsername}/${repo?.repoName}`"
+			:headline="`${repo?.repoUsername}/${repo?.repoName}`"
 			:title="page.title"
 			:description="page.description"
 			:art="fallbackArt(page.path)"
 		>
 			<div class="flex flex-wrap items-center gap-3">
 				<UBadge :label="status?.label" :color="status?.color" variant="solid"/>
-				<span class="font-mono text-sm text-white/60">{{ formatDate(page.date) }}</span>
+				<span class="caption text-muted">{{ formatDate(page.date) }}</span>
 				<UButton label="View on GitHub" :to="repoUrl" target="_blank" icon="i-simple-icons-github" size="sm" class="ms-2"/>
 			</div>
 		</PageBanner>

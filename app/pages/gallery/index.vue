@@ -11,14 +11,14 @@ const {data: photos} = await useAsyncData('gallery', () =>
 <template>
 	<div>
 		<PageBanner
-			headline="// gallery"
+			headline="Gallery"
 			title="Art & photography"
 			description="The V2 brand artwork, plus photos we've taken along the way."
 			:art="artworks[3]!.src"
 		/>
 		<UContainer class="py-12 space-y-16">
 			<section>
-				<h2 class="font-display text-2xl font-medium mb-6">CTRL Neo V2 artwork</h2>
+				<h2 class="section-title print-rule mb-6">CTRL Neo V2 artwork</h2>
 				<MasonryGrid :gap-size="4">
 					<a
 						v-for="art in artworks"
@@ -37,7 +37,7 @@ const {data: photos} = await useAsyncData('gallery', () =>
 			</section>
 
 			<section>
-				<h2 class="font-display text-2xl font-medium mb-6">Photography</h2>
+				<h2 class="section-title print-rule mb-6">Photography</h2>
 				<MasonryGrid v-if="photos?.length" :gap-size="4">
 					<Motion
 						v-for="photo in photos"
