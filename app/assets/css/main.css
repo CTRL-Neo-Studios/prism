@@ -5,7 +5,9 @@
 @theme {
 	--font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
 	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
-	--font-display: var(--font-sans);
+	--font-display: 'Instrument Serif', Georgia, serif;
+	--ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-overshoot: cubic-bezier(0.3, 1.6, 0.4, 1);
 }
 
 /* Alizarin ink: use the midtone for artwork, the contrast shades for type. */
@@ -21,41 +23,53 @@
 	--color-crimson-800: #882331;
 	--color-crimson-900: #73222e;
 	--color-crimson-950: #400d16;
+
+	/* Warm neutral, ivory (50) and parchment (100) to graphite (900) and carbon (950). */
+	--color-paper-50: #f2eee5;
+	--color-paper-100: #e5dfd2;
+	--color-paper-200: #d6cfbf;
+	--color-paper-300: #bdb6a7;
+	--color-paper-400: #a9a69d;
+	--color-paper-500: #858279;
+	--color-paper-600: #64625d;
+	--color-paper-700: #45443f;
+	--color-paper-800: #333330;
+	--color-paper-900: #272725;
+	--color-paper-950: #1d1d1c;
 }
 
 :root {
 	--ui-radius: 0rem;
 	--ui-header-height: 4.5rem;
-	--paper: #f7f5ef;
-	--ink: #1e1e1c;
 	--print: var(--color-crimson-500);
 }
 
+/* Paper grounds, and muted text dark enough for AA. `:root` also matches in dark mode and comes after
+   Nuxt UI's `.dark`, so `.dark` must restate every token set here. */
 :root, .light {
-	--ui-bg: var(--paper);
-	--ui-bg-muted: #eeece5;
-	--ui-bg-elevated: #e7e5dd;
-	--ui-bg-inverted: var(--ink);
-	--ui-text-highlighted: var(--ink);
-	--ui-text: #353431;
-	--ui-text-muted: #64625d;
-	--ui-text-inverted: var(--paper);
-	--ui-border: #cccac2;
+	--ui-bg: var(--ui-color-neutral-50);
+	--ui-bg-muted: var(--ui-color-neutral-100);
+	--ui-bg-elevated: var(--ui-color-neutral-200);
+	--ui-bg-accented: var(--ui-color-neutral-300);
+	--ui-bg-inverted: var(--ui-color-neutral-950);
+	--ui-border: var(--ui-color-neutral-300);
+	--ui-text-muted: var(--ui-color-neutral-600);
+	--ui-text-highlighted: var(--ui-color-neutral-950);
+	--ui-text-inverted: var(--ui-color-neutral-50);
 	--ui-primary: var(--ui-color-primary-600);
 }
 
 .dark {
-	--ui-bg: var(--ink);
-	--ui-bg-muted: #292927;
-	--ui-bg-elevated: #333330;
-	--ui-bg-accented: #40403c;
-	--ui-bg-inverted: var(--paper);
-	--ui-text-highlighted: var(--paper);
-	--ui-text: #dddcd6;
-	--ui-text-muted: #b5b3ac;
-	--ui-text-inverted: var(--ink);
-	--ui-border: #454540;
-	--ui-border-inverted: var(--paper);
+	--ui-bg: var(--ui-color-neutral-950);
+	--ui-bg-muted: var(--ui-color-neutral-900);
+	--ui-bg-elevated: var(--ui-color-neutral-800);
+	--ui-bg-accented: var(--ui-color-neutral-700);
+	--ui-bg-inverted: var(--ui-color-neutral-50);
+	--ui-border: var(--ui-color-neutral-800);
+	--ui-text-muted: var(--ui-color-neutral-400);
+	--ui-border-inverted: var(--ui-color-neutral-50);
+	--ui-text-highlighted: var(--ui-color-neutral-50);
+	--ui-text-inverted: var(--ui-color-neutral-950);
 	--ui-primary: var(--ui-color-primary-400);
 }
 
@@ -86,7 +100,7 @@
 	}
 
 	.section-title {
-		@apply text-highlighted text-3xl sm:text-4xl font-medium tracking-[-0.055em];
+		@apply text-highlighted font-display text-4xl sm:text-5xl font-normal tracking-[-0.02em];
 	}
 
 	.index-mark {

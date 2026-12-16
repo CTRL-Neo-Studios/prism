@@ -7,7 +7,7 @@ defineProps<{ headline?: string, title: string, description?: string, art: strin
 		<section class="grid md:grid-cols-[2fr_1fr] gap-8 border-b border-default py-8 sm:py-12">
 			<div class="min-w-0 self-center py-4">
 				<p v-if="headline" class="caption index-mark text-muted wrap-anywhere mb-6">{{ headline }}</p>
-				<h1 class="text-highlighted text-5xl sm:text-7xl font-medium leading-[1.02] tracking-[-0.065em] text-balance wrap-anywhere">{{ title }}</h1>
+				<h1 class="text-highlighted font-display text-6xl sm:text-8xl font-normal leading-[0.95] tracking-[-0.025em] text-balance wrap-anywhere">{{ title }}</h1>
 				<p v-if="description" class="mt-5 max-w-xl text-lg text-pretty">{{ description }}</p>
 				<div v-if="$slots.default" class="mt-6"><slot/></div>
 			</div>

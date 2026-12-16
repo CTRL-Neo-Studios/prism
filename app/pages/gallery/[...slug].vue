@@ -27,7 +27,7 @@ const specs = [
 			<aside class="space-y-6">
 				<div>
 					<UBadge :label="photo.category" variant="subtle" class="mb-3"/>
-					<h1 class="font-display text-3xl font-medium tracking-tight">{{ photo.title }}</h1>
+					<h1 class="font-display text-4xl font-normal tracking-[-0.02em]">{{ photo.title }}</h1>
 					<p class="mt-2 text-muted">{{ photo.description }}</p>
 				</div>
 				<USeparator type="dashed"/>

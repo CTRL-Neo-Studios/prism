@@ -23,7 +23,7 @@ const disciplines = [
 		<section class="grid items-stretch gap-9 pt-6 sm:pt-10 md:grid-cols-2 md:gap-6">
 			<div class="flex flex-col items-start justify-between gap-8 py-3 sm:py-5">
 				<div class="caption index-mark">Open source studio <span class="text-muted">/</span> Est. 2022</div>
-				<h1 class="text-[clamp(3.5rem,18vw,8rem)] md:text-[min(8.7vw,7.25rem)] leading-[0.91] font-medium tracking-[-0.07em] text-highlighted -ms-[0.05em]">
+				<h1 class="font-display text-[clamp(3.75rem,19vw,8.5rem)] md:text-[min(9.5vw,8rem)] leading-[0.88] font-normal tracking-[-0.03em] text-highlighted -ms-[0.04em]">
 					CTRL Neo<br>Studios<span class="inline-block size-[0.135em] ms-[0.06em] bg-(--print)"/>
 				</h1>
 				<p class="max-w-[24em] text-lg sm:text-xl tracking-tight text-pretty">
