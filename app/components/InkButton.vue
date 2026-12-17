@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type {ButtonProps} from '@nuxt/ui'
 
-defineProps<Pick<ButtonProps, 'label' | 'to' | 'target'>>()
+withDefaults(defineProps<Pick<ButtonProps, 'label' | 'to' | 'target' | 'trailingIcon'>>(), {trailingIcon: 'i-lucide-arrow-right'})
 
 // flood in from the side the pointer entered, drain toward the side it left
 const fromSide = (e: PointerEvent) => {
@@ -16,7 +16,7 @@ const fromSide = (e: PointerEvent) => {
 		:to="to"
 		:target="target"
 		color="neutral"
-		trailing-icon="i-lucide-arrow-right"
+		:trailing-icon="trailingIcon"
 		class="ink cut-button gap-6 px-5 py-3.5 text-base hover:bg-inverted focus-visible:outline-none"
 		@pointerenter="fromSide"
 		@pointerleave="fromSide"

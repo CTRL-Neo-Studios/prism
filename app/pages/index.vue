@@ -87,14 +87,6 @@ const question = computed(() => (lead.value?.hook ?? lead.value?.title ?? '').sp
 				</ul>
 			</Reveal>
 		</section>
-
-		<section class="notched flex flex-wrap items-center justify-between gap-6 bg-inverted text-inverted p-7 sm:p-12">
-			<div>
-				<h2 class="section-title text-inverted">Open source, open doors.</h2>
-				<p class="mt-3 max-w-lg">Found a bug or have an idea? Open an issue or send a pull request. We credit every contribution.</p>
-			</div>
-			<UButton label="Contribute on GitHub" :to="GITHUB_ORG" target="_blank" trailing-icon="i-lucide-arrow-up-right" color="neutral" class="bg-default text-highlighted hover:bg-elevated p-4"/>
-		</section>
 	</UContainer>
 </template>
 
