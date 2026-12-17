@@ -113,6 +113,35 @@
 		clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
 	}
 
+	/* a line of type behind a mask; animate the inner span */
+	.rise {
+		display: block;
+		overflow: hidden;
+		padding: 0 0.12em 0.1em 0;
+		margin-bottom: -0.1em;
+	}
+
+	.rise > span {
+		display: block;
+	}
+
+	/* caption-row marks: a small diamond and a dotted leader */
+	.dia {
+		flex: none;
+		width: 0.5rem;
+		height: 0.5rem;
+		border: 1px solid currentColor;
+		rotate: 45deg;
+		transition: rotate 0.7s var(--ease-overshoot), background-color 0.3s, border-color 0.3s;
+	}
+
+	.dots {
+		flex: 1;
+		height: 10px;
+		background: radial-gradient(circle, currentColor 0.8px, transparent 1px) 0 0 / 6px 5px;
+		opacity: 0.45;
+	}
+
 	.index-mark::before {
 		content: '';
 		width: 0.65rem;

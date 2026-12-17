@@ -241,20 +241,6 @@ useEventListener(panel, 'pointercancel', leave)
 canvas { opacity: 0; transition: opacity 0.5s var(--ease-settle); }
 .live canvas { opacity: 1; }
 
-.dia {
-	flex: none;
-	width: 0.5rem;
-	height: 0.5rem;
-	border: 1px solid currentColor;
-	rotate: 45deg;
-	transition: rotate 0.7s var(--ease-overshoot), background-color 0.3s, border-color 0.3s;
-}
-.dots {
-	flex: 1;
-	height: 10px;
-	background: radial-gradient(circle, currentColor 0.8px, transparent 1px) 0 0 / 6px 5px;
-	opacity: 0.45;
-}
 .name { display: inline-block; overflow: hidden; vertical-align: bottom; }
 .swap { display: inline-block; animation: swap 0.7s var(--ease-settle); }
 @keyframes swap { from { translate: 0 110%; } }
