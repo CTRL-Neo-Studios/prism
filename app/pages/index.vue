@@ -1,6 +1,6 @@
 <script setup lang="ts">
-const {data: projects} = await useAsyncData('home-projects', () =>
-	queryCollection('projects').select(...PROJECT_CARD_FIELDS).order('date', 'DESC').limit(6).all()
+const {data: featured} = await useAsyncData('home-featured', () =>
+	queryCollection('projects').where('graphic', 'IS NOT NULL').select('path', 'title', 'description', 'graphic').order('date', 'DESC').limit(3).all()
 )
 const {data: articles} = await useAsyncData('home-articles', () =>
 	queryCollection('articles').select('path', 'title', 'description', 'date', 'image', 'author', 'tags').order('date', 'DESC').limit(3).all()
@@ -40,12 +40,14 @@ const {data: articles} = await useAsyncData('home-articles', () =>
 			</Reveal>
 		</section>
 
-		<section>
-			<div class="flex items-center justify-between gap-3 mb-6">
-				<h2 class="section-title print-rule flex-1">Latest projects</h2>
-				<UButton label="All projects" to="/projects" trailing-icon="i-lucide-arrow-right" variant="link" color="neutral" class="pe-0"/>
-			</div>
-			<ProjectGrid :projects="projects ?? []"/>
+		<section v-if="featured?.length" aria-labelledby="work">
+			<Reveal>
+				<div class="caption flex items-center gap-4 border-b border-default py-3 text-muted">
+					<i class="dia"/><h2 id="work" class="fade">Selected work</h2><i class="dots"/>
+					<NuxtLink to="/projects" class="fade hover:text-highlighted focus-visible:text-highlighted" style="--i: 1">All projects</NuxtLink>
+				</div>
+				<FeaturedProjects :projects="featured" class="fade mt-8 sm:mt-10" style="--i: 2"/>
+			</Reveal>
 		</section>
 
 		<section v-if="articles?.length">

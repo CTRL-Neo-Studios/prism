@@ -5,6 +5,7 @@ description: Chemistry-focused UI components for Nuxt — molecule and formula r
 navigation:
   icon: i-keyline-icons:atom
 progress: release
+graphic: orbitals
 repository:
   repoUsername: CTRL-Neo-Studios
   repoName: nuxt-chem-ui

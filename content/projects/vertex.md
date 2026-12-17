@@ -4,6 +4,7 @@ date: '2025-07-25'
 description: 'A fast Obsidian-Flavored Markdown Editor for workspaces and single-files.'
 image: /projects/vertex/vertexmarkdowneditor-example.png
 progress: alpha
+graphic: nodes
 repository:
   repoUsername: CTRL-Neo-Studios
   repoName: vertex

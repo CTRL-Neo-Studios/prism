@@ -5,6 +5,7 @@ description: A small library for MonoGame that packs a lot of punch.
 navigation:
   icon: i-lucide-gamepad-2
 progress: release
+graphic: strata
 repository:
   repoUsername: CTRL-Neo-Studios
   repoName: NeoGameLib

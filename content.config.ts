@@ -31,6 +31,8 @@ export const projectSchema = z.object({
 	date: z.coerce.date(),
 	description: z.string(),
 	progress: z.enum(['alpha', 'beta', 'release', 'concept']),
+	// set to feature the project on the homepage with this drawing
+	graphic: z.enum(['orbitals', 'strata', 'nodes']).optional(),
 	repository: z.object({
 		repoUsername: z.string(),
 		repoName: z.string(),
