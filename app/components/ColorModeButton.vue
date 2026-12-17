@@ -20,9 +20,13 @@ const startViewTransition = (event: MouseEvent) => {
 		Math.max(y, window.innerHeight - y)
 	)
 
+	// the class scopes the circle reveal to this transition, so route changes keep their own motion
+	const root = document.documentElement
+	root.classList.add('theme-switch')
 	const transition = document.startViewTransition(() => {
 		switchTheme()
 	})
+	transition.finished.finally(() => root.classList.remove('theme-switch'))
 
 	transition.ready.then(() => {
 		const duration = 600
@@ -61,16 +65,21 @@ const startViewTransition = (event: MouseEvent) => {
 </template>
 
 <style>
-::view-transition-old(root),
-::view-transition-new(root) {
+/* one flat snapshot for the whole page, so the circle reveals everything at once */
+.theme-switch * {
+	view-transition-name: none !important;
+}
+
+.theme-switch::view-transition-old(root),
+.theme-switch::view-transition-new(root) {
 	animation: none;
 	mix-blend-mode: normal;
 }
 
-::view-transition-new(root) {
+.theme-switch::view-transition-new(root) {
 	z-index: 9999;
 }
-::view-transition-old(root) {
+.theme-switch::view-transition-old(root) {
 	z-index: 1;
 }
 </style>

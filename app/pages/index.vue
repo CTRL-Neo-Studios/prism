@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const {data: featured} = await useAsyncData('home-featured', () =>
-	queryCollection('projects').where('graphic', 'IS NOT NULL').select('path', 'title', 'description', 'graphic').order('date', 'DESC').limit(3).all()
+	queryCollection('projects').where('graphic', 'IS NOT NULL').select('path', 'title', 'description', 'graphic', 'image').order('date', 'DESC').limit(3).all()
 )
 // About Us is already the studio section's link, so it stays out of the journal
 const {data: articles} = await useAsyncData('home-articles', () =>

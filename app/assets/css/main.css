@@ -61,6 +61,31 @@
 	--ui-primary: var(--ui-color-primary-700);
 }
 
+/* Route changes: the page recedes and the next rises. Named parts travel between pages:
+   the header stays put, a project card's title and figure fly into the project page. */
+::view-transition-group(*) {
+	animation-duration: 0.6s;
+	animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* WebKit blends plus-lighter against the page behind, which washes light pages out; we sequence the fades ourselves */
+::view-transition-old(*),
+::view-transition-new(*) {
+	mix-blend-mode: normal;
+}
+/* one page leaves before the next arrives, so they never sit on top of each other */
+::view-transition-old(root) { animation: 0.2s cubic-bezier(0.5, 0, 0.75, 0) both vt-recede; }
+::view-transition-new(root) { animation: 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both vt-rise; }
+@keyframes vt-recede { to { opacity: 0; scale: 0.985; } }
+@keyframes vt-rise { from { opacity: 0; translate: 0 1.25rem; } }
+/* the header is the same on both sides: show the new one at once, no crossfade ghost */
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+/* travelling parts hand over quickly instead of a long crossfade that dims both halfway */
+::view-transition-old(*.travel) { animation: 0.2s cubic-bezier(0.5, 0, 0.75, 0) both vt-out; }
+::view-transition-new(*.travel) { animation: 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both vt-in; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
+
 .dark {
 	--ui-bg: var(--ui-color-neutral-950);
 	--ui-bg-muted: var(--ui-color-neutral-900);

@@ -15,7 +15,7 @@ const toTop = () => scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-mot
 
 <template>
 	<div>
-		<UHeader class="bg-default">
+		<UHeader class="bg-default [view-transition-name:site-header]">
 			<template #title>
 				<AppLogo/>
 			</template>

@@ -3,6 +3,8 @@ export default defineNuxtConfig({
 	compatibilityDate: '2026-10-15',
 	devtools: {enabled: true},
 	css: ['~/assets/css/main.css'],
+	// skipped under reduced motion and in browsers without the API
+	experimental: {viewTransition: true},
 	modules: ['@nuxt/content', '@nuxt/image', '@nuxt/ui', '@nuxtjs/mdc', 'nuxt-studio', '@vueuse/nuxt', '@comark/nuxt', 'tauri-updater-backend'],
 	studio: {
 		repository: {

@@ -2,7 +2,7 @@ import type {BadgeProps} from '@nuxt/ui'
 
 export const GITHUB_ORG = 'https://github.com/CTRL-Neo-Studios'
 
-export const PROJECT_CARD_FIELDS = ['path', 'title', 'description', 'date', 'image', 'progress', 'repository'] as const
+export const PROJECT_CARD_FIELDS = ['path', 'title', 'description', 'date', 'image', 'graphic', 'progress', 'repository'] as const
 
 export const artworks = [
 	{title: 'Ascii Singularity', src: '/wallpapers/[V2] CTRL Neo - Ascii Singularity - Light Text.png'},
@@ -12,12 +12,18 @@ export const artworks = [
 	{title: 'Fabric', src: '/wallpapers/[V2] CTRL Neo - Fabric - Light Text.png'}
 ]
 
-/** Stable artwork fallback for content without a cover image. */
-export function fallbackArt(key = '') {
+/** Stable non-negative hash, for picking fallbacks that don't change between visits. */
+export function hashKey(key = '') {
 	let h = 0
 	for (const c of key) h = (h * 31 + c.charCodeAt(0)) | 0
-	return artworks[Math.abs(h) % artworks.length]!.src
+	return Math.abs(h)
 }
+
+/** Stable artwork fallback for content without a cover image. */
+export const fallbackArt = (key = '') => artworks[hashKey(key) % artworks.length]!.src
+
+/** Styles pairing a card's part with the same part on the item's page for the route's view transition. */
+export const vtStyle = (part: string, path: string) => ({viewTransitionName: `${part}${path.replace(/[^a-z0-9]+/gi, '-')}`, viewTransitionClass: 'travel'})
 
 export const projectStatus: Record<string, {label: string, color: BadgeProps['color']}> = {
 	release: {label: 'Release', color: 'success'},

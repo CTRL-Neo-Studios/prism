@@ -14,6 +14,13 @@ const title = computed(() => page.value?.seo?.title || page.value?.title)
 const description = computed(() => page.value?.seo?.description || page.value?.description)
 useSeoMeta({title, ogTitle: title, description, ogDescription: description, ogImage: page.value?.image})
 
+// going back lands on this project's card, so it carries the names on the way out too
+useState<string>('vt-project').value = route.path
+
+// opened from a card: arrive already active, like the card that was clicked; a fresh load plays rest to active
+const arrived = ref(import.meta.client && !useNuxtApp().isHydrating)
+onMounted(() => setTimeout(() => { arrived.value = true }, 250))
+
 const repo = page.value?.repository
 const repoUrl = `https://github.com/${repo?.repoUsername}/${repo?.repoName}`
 const status = projectStatus[page.value?.progress ?? "concept"]
@@ -30,8 +37,13 @@ const links = [
 			:headline="`${repo?.repoUsername}/${repo?.repoName}`"
 			:title="page.title"
 			:description="page.description"
-			:art="fallbackArt(page.path)"
+			:title-style="vtStyle('title', page.path)"
 		>
+			<template #figure>
+				<div class="absolute inset-6">
+					<ProjectFigure :project="page" :active="arrived" class="size-full text-(--color-paper-950)" :style="vtStyle('figure', page.path)"/>
+				</div>
+			</template>
 			<div class="flex flex-wrap items-center gap-3">
 				<UBadge :label="status?.label" :color="status?.color" variant="solid"/>
 				<span class="caption text-muted">{{ formatDate(page.date) }}</span>
