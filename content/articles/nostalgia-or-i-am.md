@@ -2,7 +2,7 @@
 title: Nostalgia, Or I Am
 author: Type-32
 date: '2026-11-02'
-description: MMOs, Nostalgia, and Enshittifiation
+description: MMOs, Nostalgia, and Enshittification
 hook: 'How does a game with no foreseeable ending “end”?'
 tags:
   - reports-of-play
