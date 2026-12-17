@@ -2,9 +2,13 @@
 const {data: featured} = await useAsyncData('home-featured', () =>
 	queryCollection('projects').where('graphic', 'IS NOT NULL').select('path', 'title', 'description', 'graphic').order('date', 'DESC').limit(3).all()
 )
+// About Us is already the studio section's link, so it stays out of the journal
 const {data: articles} = await useAsyncData('home-articles', () =>
-	queryCollection('articles').select('path', 'title', 'description', 'date', 'image', 'author', 'tags').order('date', 'DESC').limit(3).all()
+	queryCollection('articles').where('path', '<>', '/articles/about-us').select('path', 'title', 'description', 'date', 'author', 'tags', 'hook').order('date', 'DESC').limit(4).all()
 )
+const lead = computed(() => articles.value?.[0])
+// quoted words in the question are set in crimson italic
+const question = computed(() => (lead.value?.hook ?? lead.value?.title ?? '').split(/(“[^”]+”)/).filter(Boolean))
 </script>
 
 <template>
@@ -50,12 +54,38 @@ const {data: articles} = await useAsyncData('home-articles', () =>
 			</Reveal>
 		</section>
 
-		<section v-if="articles?.length">
-			<div class="flex items-center justify-between gap-3 mb-6">
-				<h2 class="section-title print-rule flex-1">From the studio</h2>
-				<UButton label="All articles" to="/articles" trailing-icon="i-lucide-arrow-right" variant="link" color="neutral" class="pe-0"/>
-			</div>
-			<ArticleList :articles="articles"/>
+		<!-- the quiet room: one question, then the rest as a list -->
+		<section v-if="lead" aria-labelledby="journal" class="pt-[clamp(3rem,12vh,8rem)]">
+			<Reveal>
+				<div class="caption flex items-center gap-4 border-b border-default py-3 text-muted">
+					<i class="dia"/><h2 id="journal">From the journal</h2><i class="dots"/>
+					<NuxtLink to="/articles" class="hover:text-highlighted focus-visible:text-highlighted">All articles</NuxtLink>
+				</div>
+				<div class="lead group relative mt-[clamp(3rem,9vh,5.5rem)] grid gap-8 has-focus-visible:outline-2 has-focus-visible:outline-offset-8 has-focus-visible:outline-primary lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-end lg:gap-16">
+					<h3 class="rise font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[1.04] tracking-[-0.025em] text-highlighted">
+						<span><NuxtLink :to="lead.path" class="ink focus-visible:outline-none"><template v-for="(part, k) in question" :key="k"><em v-if="part.startsWith('“')" class="text-primary">{{ part }}</em><template v-else>{{ part }}</template></template></NuxtLink></span>
+					</h3>
+					<div class="grid justify-items-start gap-2">
+						<p v-if="lead.hook" class="fade text-lg font-medium tracking-[-0.02em] text-highlighted" style="--i: 1">{{ lead.title }}</p>
+						<p class="fade text-muted text-pretty" style="--i: 1">{{ lead.description }}</p>
+						<p class="fade caption mt-3 text-muted" style="--i: 2">
+							<template v-if="lead.tags[0]">{{ lead.tags[0].replaceAll('-', ' ') }} · </template>{{ lead.author }} · {{ formatDate(lead.date) }}
+						</p>
+						<span class="fade read mt-4 inline-flex items-center gap-3 font-medium text-highlighted" style="--i: 3" aria-hidden="true">
+							Read the article <UIcon name="i-lucide-arrow-right" class="arrow size-5"/>
+						</span>
+					</div>
+				</div>
+				<ul v-if="articles!.length > 1" class="mt-[clamp(3.5rem,10vh,6rem)] border-t border-default">
+					<li v-for="(article, k) in articles!.slice(1)" :key="article.path" class="fade" :style="{ '--i': 4 + k }">
+						<NuxtLink :to="article.path" class="row group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 border-b border-default py-5 focus-visible:outline-2 focus-visible:outline-primary md:grid-cols-[10rem_1fr_auto]">
+							<span class="caption text-muted">{{ formatDate(article.date) }}</span>
+							<span class="text-xl font-medium tracking-[-0.03em] text-highlighted transition-colors group-hover:text-primary md:col-start-2 md:row-start-1">{{ article.title }}</span>
+							<UIcon name="i-lucide-arrow-right" class="arrow col-start-2 row-span-2 row-start-1 size-5 text-muted md:col-start-3 md:row-span-1"/>
+						</NuxtLink>
+					</li>
+				</ul>
+			</Reveal>
 		</section>
 
 		<section class="notched flex flex-wrap items-center justify-between gap-6 bg-inverted text-inverted p-7 sm:p-12">
@@ -76,5 +106,19 @@ const {data: articles} = await useAsyncData('home-articles', () =>
 @keyframes fade { from { opacity: 0; translate: 0 1rem; } }
 @media (prefers-reduced-motion: reduce) {
 	.hero :is(.rise > span, .fade) { animation: none; }
+}
+
+/* the whole lead is the question's link; ink writes an underline through the question on hover */
+.lead .ink::after { content: ''; position: absolute; inset: -1rem; }
+.lead .ink {
+	background: linear-gradient(var(--ui-primary), var(--ui-primary)) 0 92% / 0 0.05em no-repeat;
+	transition: background-size 0.9s var(--ease-settle);
+}
+.lead:is(:hover, :has(:focus-visible)) .ink { background-size: 100% 0.05em; }
+.arrow { transform-origin: 0 50%; transition: transform 0.6s var(--ease-overshoot), color 0.3s; }
+.lead:is(:hover, :has(:focus-visible)) .arrow { transform: translateX(0.3rem) scaleX(1.3); }
+.row:is(:hover, :focus-visible) .arrow { transform: translateX(0.25rem); color: var(--ui-primary); }
+@media (prefers-reduced-motion: reduce) {
+	.lead .ink, .arrow { transition-duration: 0.01ms; }
 }
 </style>

@@ -5,7 +5,9 @@ export const articleSchema = z.object({
 	tags: z.array(z.string()).default([]),
 	image: z.string().editor({input: 'media'}).optional(),
 	date: z.coerce.date(),
-	author: z.string()
+	author: z.string(),
+	// the question that leads the homepage journal; falls back to the title
+	hook: z.string().optional()
 })
 
 export const gallerySchema = z.object({

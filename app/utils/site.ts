@@ -27,5 +27,6 @@ export const projectStatus: Record<string, {label: string, color: BadgeProps['co
 }
 
 export function formatDate(date?: string | Date) {
-	return date ? new Date(date).toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric'}) : ''
+	// content dates are calendar days stored as UTC midnight; local time would shift them a day west of UTC
+	return date ? new Date(date).toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'}) : ''
 }
